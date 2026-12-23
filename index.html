@@ -384,6 +384,27 @@
     bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 12px)}
   .sticky-cta .btn{width:100%;min-height:60px;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.6),6px 6px 0 rgba(245,185,33,.35)}
   @media(max-width:860px){ .sticky-cta{display:block} }
+  /* Language picker */
+  .lang{display:flex;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-left:14px;flex:none;background:rgba(245,185,33,.04)}
+  .lang button{border:0;background:transparent;color:var(--muted);font:800 11.5px "Manrope",system-ui,sans-serif;letter-spacing:.08em;padding:7px 10px;border-radius:999px;cursor:pointer;min-height:32px;transition:all .15s ease}
+  .lang button:hover{color:var(--gold2)}
+  .lang button[aria-pressed="true"]{background:var(--gold);color:#171207}
+  /* Keep the header on one line with the picker added */
+  .nav{gap:12px}
+  .brand{flex:none}
+  .brand>span:last-child{white-space:nowrap}
+  .nav nav a{white-space:nowrap;padding:10px 8px;letter-spacing:.06em;font-size:12.5px}
+  .nav .btn{margin-left:6px;padding:11px 18px}
+  .lang{margin-left:10px}
+  .lang button{padding:7px 8px}
+  @media(max-width:1150px){ .nav nav a{display:none} .nav nav a.btn{display:inline-flex} }
+  @media(max-width:640px){
+    .nav{flex-wrap:wrap;padding:12px 0;row-gap:10px;min-height:0}
+    .brand{gap:10px}
+    .brand .mark{width:38px;height:38px}
+    .nav .btn{padding:10px 14px}
+    .lang{order:3;margin-left:auto}
+  }
 </style>
 </head>
 <body>
@@ -405,6 +426,12 @@
       <a href="#kontakt">Kontakt</a>
       <a class="btn btn-primary" href="#upit">Zatraži ponudu</a>
     </nav>
+    <div class="lang" role="group" aria-label="Jezik / Language / Sprache / Jezik">
+      <button type="button" data-lang="bs" aria-pressed="true">BS</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="sl" aria-pressed="false">SL</button>
+    </div>
   </div>
 </header>
 
@@ -916,7 +943,561 @@
 
 <script>
 (function(){
+  var T = {
+    en:{
+      _title:'Almedin Goletić — Video editing, clips and websites',
+      _desc:'Almedin Goletić — video editing, clipping for Shorts/Reels/TikTok, website design, thumbnails, posters and social media management.',
+      brandSub:'VIDEO EDITING · CLIPS · WEB',
+      navServices:'Services',navMontages:'Montages',navPackages:'Packages',navReviews:'Reviews',navProcess:'How we work',navContact:'Contact',navCta:'Get a quote',
+      badge:' Now taking new projects — creators &amp; small businesses',
+      heroH1:'Videos that stop the scroll.<br><span class="grad-text">Websites that sell.</span>',
+      heroLead:'I am <strong>Almedin Goletić</strong>. I do <strong>video editing</strong>, <strong>clipping</strong> for Shorts, Reels and TikTok, and <strong>website design</strong> — from the first idea to finished content ready to publish.',
+      ctaQuote:'Get a quote',ctaServices:'See services',
+      chip1:'YouTube Shorts',chip2:'Instagram Reels',chip3:'TikTok',chip4:'Gaming videos',chip5:'Business websites',
+      proof1b:'6 services',proof2b:'5 steps',proof3b:'Same day',
+      proof1s:'in one place',proof2s:'from message to post',proof3s:'reply to your enquiry',
+      sticker1:'Hook in the first 2 seconds',sticker2:'9:16 · Shorts / Reels',
+      cap:'YOU DID NOT <b>EXPECT THIS…</b>',
+      clip1:'HOOK',clip2:'B-ROLL',clip3:'EFFECT',clip4:'CTA',clip5:'SUBTITLES — animated, word by word',
+      phoneTag:'SHORTS',phoneHook:'Wait for<br><b>the end…</b>',phoneMeta:'▶ clip from a long video · 0:38',
+      floatB:'A website for your business',floatS:'mobile version + call and message buttons',
+      mq1:'VIDEO EDITING <b>✦</b>',mq2:'CLIPPING <b>✦</b>',mq3:'WEBSITES <b>✦</b>',mq4:'THUMBNAILS <b>✦</b>',mq5:'POSTERS <b>✦</b>',mq6:'SUBTITLES <b>✦</b>',mq7:'LOGO <b>✦</b>',mq8:'SOCIAL MEDIA <b>✦</b>',
+      kServices:'Services',kWho:'Who I work with',kWork:'My work',kMontages:'Editing examples',kPackages:'Packages',kProcess:'How we work',kReviews:'Reviews',kQuote:'Get a quote',kFaq:'FAQ',kContact:'Contact',
+      hServices:'Everything you need for people to <span class="grad-text">see and remember you</span>',
+      hWho:'Three types of clients, <span class="grad-text">one goal: growth</span>',
+      hWork:'A system that works — <span class="grad-text">every day</span>',
+      hMontages:'Short cinematic edits — <span class="grad-text">10 seconds</span>',
+      hPackages:'Choose a package, <span class="grad-text">we agree the price</span>',
+      hProcess:'From message to post <span class="grad-text">in 5 steps</span>',
+      hReviews:'What clients say <span class="grad-text">about working with me</span>',
+      hQuote:'Build your message <span class="grad-text">in 30 seconds</span>',
+      hFaq:'Before you ask',
+      hContact:'Reach me however is <span class="grad-text">easiest for you</span>',
+      subServices:'Three core services, plus three I added because they sell best alongside editing — a client who orders a video almost always needs a thumbnail, a poster, or someone to run their profile.',
+      subMontages:'It does not have to be gaming. Here is what a cinematic edit looks like: pace, colour and atmosphere in just ten seconds. Press play.',
+      subPackages:'Example packages — each one is tailored to your needs and budget. Send an enquiry and you get an exact quote before you pay anything.',
+      subReviews:'Here I publish client reviews — with their name, the service and a rating, with their permission.',
+      subQuote:'Choose a service and write a few words — the message builds itself. Send it straight to <strong>WhatsApp</strong> or <strong>email</strong>, or copy it for Viber and Instagram <strong>@_a.goleta_</strong>.',
+      subContact:'Call, message or email — I reply the same day. For a price enquiry, WhatsApp or Viber is fastest.',
+      svc1h:'Video editing',svc1for:'YouTube · gaming · promo · business videos',
+      svc1p:'From raw footage to a video people watch to the end — pace, effects and sound that hold attention.',
+      svc1a:'Cinematic intro and a strong start with no boring parts',
+      svc1b:'Animated subtitles, zooms, effects and transitions',
+      svc1c:'Sound, music in tense moments and colour correction',
+      svc1d:'Title, description and ready-to-publish preparation',
+      svc2h:'Clipping',svc2for:'Shorts · Reels · TikTok from long videos and streams',
+      svc2p:'From one long video I pull out the best moments and turn them into short clips people share.',
+      svc2a:'Choosing moments with a hook in the first 2 seconds',
+      svc2b:'Vertical 9:16 format, big subtitles and zoom on face/action',
+      svc2c:'On-screen caption + description and hashtags for posting',
+      svc2d:'Several clips at once — content for the whole week',
+      svc3h:'Website design',svc3for:'Small businesses · shops · portfolio · landing pages',
+      svc3p:'A fast, beautiful website where a customer sees in 10 seconds what you offer and how to contact you.',
+      svc3a:'Custom design — not a ready-made template everyone has',
+      svc3b:'Products/services, gallery, prices and a contact section',
+      svc3c:'Buttons for call, Viber/WhatsApp and Instagram',
+      svc3d:'Works perfectly on phones — where your customers are',
+      added:'Added alongside editing',
+      svc4h:'Thumbnails &amp; posters',svc4for:'YouTube thumbnail · Instagram poster and story',
+      svc4p:'The thumbnail decides whether anyone clicks. The poster decides whether they remember you in the feed.',
+      svc4a:'Strong contrast, big text, emotion on face/screen',
+      svc4b:'Poster to announce a video, a sale or a new product',
+      svc4c:'Same style across the whole channel/profile — recognisable',
+      svc5h:'Social media management',svc5for:'Posting plan · captions · regular publishing',
+      svc5p:'The biggest problem is not content, it is consistency. I make the plan and post — you run your business.',
+      svc5a:'Weekly plan: what gets posted, when and where',
+      svc5b:'Captions that invite comments and shares',
+      svc5c:'Same video adapted for YouTube, Instagram and TikTok',
+      svc6h:'Logo &amp; visual identity',svc6for:'Logo · colours · profile picture and banner',
+      svc6p:'So your channel or business looks like a brand, not a hobby — the same recognisable look everywhere.',
+      svc6a:'Logo + colours and a font that fit your style',
+      svc6b:'Profile picture, banner and poster templates',
+      svc6c:'Intro/outro for videos in the same style',
+      note1:'<b>Why these extra services?</b> Because they sell together: whoever orders editing needs a thumbnail; whoever orders a website needs a logo and Instagram posters; and whoever has no time pays for monthly profile management. That turns one client into steady income, not a one-off job.',
+      note2:'<b>Want an edit like this for your product, business or profile?</b> Send me your footage — or just an idea — and I will make you a short cinematic clip ready for Instagram, TikTok and Shorts. <a href="#kontakt" style="font-weight:800;color:var(--gold2)">Get in touch here →</a>',
+      aud1h:'Creators &amp; streamers',aud1p:'You record, but editing eats your whole day. I cut, subtitle and make clips — you just record the next video.',ex1:'GAMING · VLOG · PODCAST · STREAM CLIPS',
+      aud2h:'Small businesses &amp; trades',aud2p:'No website and no Instagram that sells? You get a website, posters and short videos of your services and work.',ex2:'REPAIR SHOPS · WORKSHOPS · SALONS · CONSTRUCTION',
+      aud3h:'Shops &amp; sellers',aud3p:'Products sell through video. Short promo clips, posters for sales and a website with order buttons.',ex3:'MOBILE SHOP · CLOTHING · CAR PARTS',
+      proofH:'What you get from me',
+      check1:'Agreement before we start — you know what you get and when',
+      check2:'First version for review + revisions as agreed',
+      check3:'Formats for every platform from one piece of footage',
+      check4:'Fast communication — I reply the same day',
+      mont1h:'City at night',mont1p:'Neon, rain and cinematic colours',
+      mont2h:'Mountains at sunset',mont2p:'Flight over the valley, golden light',
+      va1:'Cinematic edit — city at night, 10 seconds',va2:'Cinematic edit — mountains at sunset, 10 seconds',
+      pack1h:'START',pack2h:'CREATOR',pack3h:'BUSINESS',
+      who1:'For your first video or first website',who2:'Monthly for creators and streamers',who3:'Website + content for your business',
+      pop:'Most popular',
+      p1a:'1 edited video <em>or</em> 5 clips',p1b:'Subtitles + title and description',p1c:'1 thumbnail or poster',p1d:'1 round of revisions',
+      p2a:'12–20 clips a month (Shorts/Reels/TikTok)',p2b:'Thumbnail for every video',p2c:'Posting plan + captions and hashtags',p2d:'Priority delivery',
+      p3a:'Website with products/services',p3b:'Logo + profile colours and style',p3c:'Posters and promo clips for Instagram',p3d:'Buttons for call, Viber and message',
+      price1:'Price on request<span>one-off, no obligation</span>',
+      price2:'Price on request<span>monthly, cancel anytime</span>',
+      price3:'Price on request<span>per project, payment by agreement</span>',
+      packBtn1:'Choose START',packBtn2:'Choose CREATOR',packBtn3:'Choose BUSINESS',
+      s1h:'Send an enquiry',s1p:'Fill in the form below or message me on WhatsApp, Viber or Instagram — what you need and by when.',
+      s2h:'Get a quote',s2p:'Price and deadline up front, no hidden costs. You pay nothing until you accept.',
+      s3h:'Send your material',s3p:'Footage, photos or text — by link, however is easiest for you.',
+      s4h:'First version',s4p:'I send you the finished draft for review and we make revisions as agreed.',
+      s5h:'Delivery',s5p:'Final files in formats for every platform, ready to publish.',
+      revEmptyH:'First reviews coming soon.',
+      revEmptyP:'No reviews published yet. As soon as the first clients finish a project and approve publication, their words and ratings will be here.',
+      revFirstB:'Have we worked together?',revFirstS:'Leave a rating and a few words — you will help the next client decide.',
+      revFormH:'Leave a review',
+      revFormP:'Choose a rating and write how the collaboration went. You send the review directly to me, and I publish it with your permission.',
+      revLab1:'Your rating',revLab2:'Name / business name',revLab3:'Service',revLab4:'Your review',
+      optEdit:'Video editing',optClip:'Clipping',optWeb:'Website',optThumb:'Thumbnail / poster',optSocial:'Social media management',optLogo:'Logo / branding',
+      ordLab1:'Your name / business name',ordLab2:'What do you need?',ordLab3:'When do you need it?',ordLab4:'Approximate budget',ordLab5:'In short — what are we making?',
+      pickEdit:'Video editing',pickClip:'Clipping',pickWeb:'Website',pickThumb:'Thumbnail / poster',pickSocial:'Social media',pickLogo:'Logo / branding',pickPack:'Package (multiple services)',
+      rok1:'As soon as possible',rok2:'Within the next 7 days',rok3:'Within the next month',rok4:'Not urgent — quote first',rok5:'Every month (ongoing collaboration)',
+      bud1:'You tell me the price',bud2:'Up to 50 KM',bud3:'50–150 KM',bud4:'150–300 KM',bud5:'Over 300 KM',
+      previewH:'YOUR MESSAGE',copyMsg:'Copy message',copyRev:'Copy review',
+      sendWa:'Send via WhatsApp',sendMail:'Send via email',
+      hint:'WhatsApp / Viber <b>+387 70 448 037</b> · Instagram <b>@_a.goleta_</b>. I reply the same day with a price and deadline.',
+      q1:'How much does editing / a clip / a website cost?',
+      a1:'It depends on video length, number of clips and the size of the website. Send the enquiry above and you get an exact price before we start — with no obligation to accept. For ongoing work, a monthly package works out much cheaper per clip.',
+      q2:'How do I send you footage?',
+      a2:'However is easiest: a link (Google Drive, WeTransfer), Viber/WhatsApp for shorter clips, or a direct link to your YouTube video/stream for me to clip.',
+      q3:'How long does it take?',
+      a3:'Clips and shorter edits usually 1–3 days, a website a few days, depending on the material. You get the exact deadline in the quote — and I stick to it.',
+      q4:'Can I ask for changes?',
+      a4:'Yes. I always send the first version for review and we make revisions as agreed in the quote, until you are happy.',
+      q5:'Do you only edit gaming videos?',
+      a5:'No — I edit gaming, but also promo videos for businesses, products, real estate, vlogs and podcast clips. The principle is the same: hook, pace and subtitles that hold attention.',
+      q6:'Can you run my whole profile?',
+      a6:'Yes, through the CREATOR or BUSINESS package: posting plan, clips/posters, captions and regular publishing on YouTube, Instagram and TikTok.',
+      con1:'Call',con2:'WhatsApp',con3:'Viber',con4:'Email',con5:'Instagram',
+      go1:'Call now →',go2:'Send a message →',go3:'Send a message →',go4:'Send an email →',go5:'Open profile →',
+      footerSpan:'Video editing · Clipping · Websites · Thumbnails · Social media',
+      sticky:'Get a quote — I reply the same day',
+      phName:'e.g. Emir — Mobile Shop',
+      phRevText:'How happy are you with the speed, quality and communication?',
+      phOpis:'e.g. I have 2 hours of stream, I need 10 clips for TikTok and Shorts…',
+      navAria:'Main navigation',starGroup:'Rating from 1 to 5 stars',
+      star1:'1 star',star2:'2 stars',star3:'3 stars',star4:'4 stars',star5:'5 stars',
+      serviceGroup:'Choose a service'
+    },
+    de:{
+      _title:'Almedin Goletić — Video-Editing, Clips und Websites',
+      _desc:'Almedin Goletić — Video-Editing, Clips für Shorts/Reels/TikTok, Websites, Thumbnails, Poster und Social-Media-Betreuung.',
+      brandSub:'VIDEOEDIT · CLIPS · WEB',
+      navServices:'Leistungen',navMontages:'Montagen',navPackages:'Pakete',navReviews:'Bewertungen',navProcess:'So arbeiten wir',navContact:'Kontakt',navCta:'Angebot anfragen',
+      badge:' Ich nehme neue Projekte an — Creator &amp; kleine Firmen',
+      heroH1:'Videos, die den Scroll stoppen.<br><span class="grad-text">Websites, die verkaufen.</span>',
+      heroLead:'Ich bin <strong>Almedin Goletić</strong>. Ich mache <strong>Video-Editing</strong>, <strong>Clips</strong> für Shorts, Reels und TikTok und <strong>Websites</strong> — von der ersten Idee bis zum fertigen Inhalt, bereit zur Veröffentlichung.',
+      ctaQuote:'Angebot anfordern',ctaServices:'Leistungen ansehen',
+      chip1:'YouTube Shorts',chip2:'Instagram Reels',chip3:'TikTok',chip4:'Gaming-Videos',chip5:'Firmen-Websites',
+      proof1b:'6 Leistungen',proof2b:'5 Schritte',proof3b:'Am selben Tag',
+      proof1s:'aus einer Hand',proof2s:'von der Nachricht bis zum Post',proof3s:'Antwort auf deine Anfrage',
+      sticker1:'Hook in den ersten 2 Sekunden',sticker2:'9:16 · Shorts / Reels',
+      cap:'DAS HAST DU <b>NICHT ERWARTET…</b>',
+      clip1:'HOOK',clip2:'B-ROLL',clip3:'EFFEKT',clip4:'CTA',clip5:'UNTERTITEL — animiert, Wort für Wort',
+      phoneTag:'SHORTS',phoneHook:'Warte aufs<br><b>Ende…</b>',phoneMeta:'▶ Clip aus einem langen Video · 0:38',
+      floatB:'Eine Website für dein Unternehmen',floatS:'mobile Version + Buttons für Anruf und Nachricht',
+      mq1:'VIDEO-EDITING <b>✦</b>',mq2:'CLIPS <b>✦</b>',mq3:'WEBSITES <b>✦</b>',mq4:'THUMBNAILS <b>✦</b>',mq5:'POSTER <b>✦</b>',mq6:'UNTERTITEL <b>✦</b>',mq7:'LOGO <b>✦</b>',mq8:'SOCIAL MEDIA <b>✦</b>',
+      kServices:'Leistungen',kWho:'Für wen ich arbeite',kWork:'Meine Arbeit',kMontages:'Beispiele meiner Montagen',kPackages:'Pakete',kProcess:'So arbeiten wir',kReviews:'Bewertungen',kQuote:'Angebot anfordern',kFaq:'Häufige Fragen',kContact:'Kontakt',
+      hServices:'Alles, damit man dich <span class="grad-text">sieht und sich merkt</span>',
+      hWho:'Drei Arten von Kunden, <span class="grad-text">ein Ziel: Wachstum</span>',
+      hWork:'Ein System, das funktioniert — <span class="grad-text">jeden Tag</span>',
+      hMontages:'Kurze filmische Montagen — <span class="grad-text">10 Sekunden</span>',
+      hPackages:'Wähle ein Paket, <span class="grad-text">den Preis vereinbaren wir</span>',
+      hProcess:'Von der Nachricht zum Post <span class="grad-text">in 5 Schritten</span>',
+      hReviews:'Was Kunden über die <span class="grad-text">Zusammenarbeit sagen</span>',
+      hQuote:'Erstelle deine Nachricht <span class="grad-text">in 30 Sekunden</span>',
+      hFaq:'Bevor du fragst',
+      hContact:'Melde dich, wie es für dich <span class="grad-text">am einfachsten ist</span>',
+      subServices:'Drei Hauptleistungen, plus drei, die ich hinzugefügt habe, weil sie sich am besten zusammen mit Editing verkaufen — wer ein Video bestellt, braucht fast immer auch ein Thumbnail, ein Poster oder jemanden, der das Profil führt.',
+      subMontages:'Es müssen nicht nur Games sein. So sieht ein filmischer Edit aus: Tempo, Farben und Atmosphäre in nur zehn Sekunden. Drück auf Play.',
+      subPackages:'Beispielpakete — jedes wird an deine Bedürfnisse und dein Budget angepasst. Schick eine Anfrage und du bekommst ein genaues Angebot, bevor du irgendetwas zahlst.',
+      subReviews:'Hier veröffentliche ich Kundenbewertungen — mit Name, Leistung und Bewertung, mit ihrer Erlaubnis.',
+      subQuote:'Wähle eine Leistung und schreib ein paar Worte — die Nachricht erstellt sich selbst. Schick sie direkt per <strong>WhatsApp</strong> oder <strong>E-Mail</strong>, oder kopiere sie für Viber und Instagram <strong>@_a.goleta_</strong>.',
+      subContact:'Anruf, Nachricht oder E-Mail — ich antworte am selben Tag. Für eine Preisanfrage geht es per WhatsApp oder Viber am schnellsten.',
+      svc1h:'Video-Editing',svc1for:'YouTube · Gaming · Promo · Firmenvideos',
+      svc1p:'Vom Rohmaterial zu einem Video, das man bis zum Ende schaut — Tempo, Effekte und Sound, die die Aufmerksamkeit halten.',
+      svc1a:'Filmischer Einstieg (Intro) und starker Anfang ohne langweilige Teile',
+      svc1b:'Animierte Untertitel, Zooms, Effekte und Übergänge',
+      svc1c:'Sound, Musik in spannenden Momenten und Farbkorrektur',
+      svc1d:'Titel, Beschreibung und Vorbereitung zur Veröffentlichung',
+      svc2h:'Clips',svc2for:'Shorts · Reels · TikTok aus langen Videos und Streams',
+      svc2p:'Aus einem langen Video hole ich die besten Momente und mache daraus kurze Clips, die geteilt werden.',
+      svc2a:'Momente auswählen, die in den ersten 2 Sekunden einen Hook haben',
+      svc2b:'Vertikales 9:16-Format, große Untertitel und Zoom auf Gesicht/Aktion',
+      svc2c:'Text auf dem Bildschirm + Beschreibung und Hashtags zum Posten',
+      svc2d:'Mehrere Clips auf einmal — Content für die ganze Woche',
+      svc3h:'Websites',svc3for:'Kleine Firmen · Shops · Portfolio · Landingpages',
+      svc3p:'Eine schnelle, schöne Website, auf der ein Kunde in 10 Sekunden sieht, was du anbietest und wie er dich erreicht.',
+      svc3a:'Design nach Maß — keine fertige Vorlage, die alle haben',
+      svc3b:'Produkte/Leistungen, Galerie, Preise und Kontaktbereich',
+      svc3c:'Buttons für Anruf, Viber/WhatsApp und Instagram',
+      svc3d:'Läuft perfekt auf dem Handy — wo deine Kunden sind',
+      added:'Zusätzlich zum Editing',
+      svc4h:'Thumbnails &amp; Poster',svc4for:'YouTube-Thumbnail · Instagram-Poster und Story',
+      svc4p:'Das Thumbnail entscheidet, ob jemand klickt. Das Poster entscheidet, ob man sich im Feed an dich erinnert.',
+      svc4a:'Starker Kontrast, großer Text, Emotion im Gesicht/auf dem Bildschirm',
+      svc4b:'Poster zur Ankündigung eines Videos, einer Aktion oder eines neuen Produkts',
+      svc4c:'Gleicher Stil für den ganzen Kanal/das Profil — Wiedererkennung',
+      svc5h:'Social-Media-Betreuung',svc5for:'Posting-Plan · Texte · regelmäßiges Veröffentlichen',
+      svc5p:'Das größte Problem ist nicht der Content, sondern die Regelmäßigkeit. Ich mache den Plan und poste — du führst dein Geschäft.',
+      svc5a:'Wochenplan: was, wann und wo gepostet wird',
+      svc5b:'Texte, die zu Kommentaren und Teilen einladen',
+      svc5c:'Dasselbe Video angepasst für YouTube, Instagram und TikTok',
+      svc6h:'Logo &amp; visuelle Identität',svc6for:'Logo · Farben · Profilbild und Banner',
+      svc6p:'Damit dein Kanal oder deine Firma wie eine Marke aussieht, nicht wie ein Hobby — überall derselbe wiedererkennbare Look.',
+      svc6a:'Logo + Farben und Schrift, die zu deinem Stil passen',
+      svc6b:'Profilbild, Banner und Poster-Vorlagen',
+      svc6c:'Intro/Outro für Videos im gleichen Stil',
+      note1:'<b>Warum gerade diese Zusatzleistungen?</b> Weil sie sich zusammen verkaufen: Wer Editing bestellt, braucht ein Thumbnail; wer eine Website bestellt, braucht Logo und Instagram-Poster; und wer keine Zeit hat, zahlt für monatliche Profilbetreuung. So wird aus einem Kunden ein regelmäßiges Einkommen, kein einmaliger Auftrag.',
+      note2:'<b>Willst du so eine Montage für dein Produkt, deine Firma oder dein Profil?</b> Schick mir deine Aufnahmen — oder nur eine Idee — und ich mache dir einen kurzen filmischen Clip, bereit für Instagram, TikTok und Shorts. <a href="#kontakt" style="font-weight:800;color:var(--gold2)">Melde dich hier →</a>',
+      aud1h:'Creator &amp; Streamer',aud1p:'Du nimmst auf, aber das Editing frisst deinen ganzen Tag. Ich schneide, untertitle und mache Clips — du nimmst nur das nächste Video auf.',ex1:'GAMING · VLOG · PODCAST · STREAM-CLIPS',
+      aud2h:'Kleine Firmen &amp; Handwerker',aud2p:'Keine Website und kein Instagram, das verkauft? Du bekommst eine Website, Poster und kurze Videos deiner Leistungen und Arbeiten.',ex2:'SERVICES · WERKSTÄTTEN · SALONS · BAU',
+      aud3h:'Shops &amp; Verkäufer',aud3p:'Produkte verkaufen sich über Video. Kurze Promo-Clips, Poster für Aktionen und eine Website mit Bestell-Buttons.',ex3:'HANDYSHOP · KLEIDUNG · AUTOTEILE',
+      proofH:'Was du von mir bekommst',
+      check1:'Absprache vor dem Start — du weißt, was du bekommst und wann',
+      check2:'Erste Version zur Ansicht + Korrekturen nach Absprache',
+      check3:'Formate für alle Plattformen aus einem Material',
+      check4:'Schnelle Kommunikation — ich antworte am selben Tag',
+      mont1h:'Stadt bei Nacht',mont1p:'Neon, Regen und filmische Farben',
+      mont2h:'Berge im Sonnenuntergang',mont2p:'Flug über das Tal, goldenes Licht',
+      va1:'Filmische Montage — Stadt bei Nacht, 10 Sekunden',va2:'Filmische Montage — Berge im Sonnenuntergang, 10 Sekunden',
+      pack1h:'START',pack2h:'CREATOR',pack3h:'GESCHÄFT',
+      who1:'Für dein erstes Video oder deine erste Website',who2:'Monatlich für Creator und Streamer',who3:'Website + Content für deine Firma',
+      pop:'Am beliebtesten',
+      p1a:'1 editiertes Video <em>oder</em> 5 Clips',p1b:'Untertitel + Titel und Beschreibung',p1c:'1 Thumbnail oder Poster',p1d:'1 Korrekturrunde',
+      p2a:'12–20 Clips pro Monat (Shorts/Reels/TikTok)',p2b:'Thumbnail für jedes Video',p2c:'Posting-Plan + Texte und Hashtags',p2d:'Priorisierte Lieferung',
+      p3a:'Website mit Produkten/Leistungen',p3b:'Logo + Farben und Stil des Profils',p3c:'Poster und Promo-Clips für Instagram',p3d:'Buttons für Anruf, Viber und Nachricht',
+      price1:'Preis auf Anfrage<span>einmalig, unverbindlich</span>',
+      price2:'Preis auf Anfrage<span>monatlich, jederzeit kündbar</span>',
+      price3:'Preis auf Anfrage<span>pro Projekt, Zahlung nach Vereinbarung</span>',
+      packBtn1:'START wählen',packBtn2:'CREATOR wählen',packBtn3:'GESCHÄFT wählen',
+      s1h:'Anfrage senden',s1p:'Füll das Formular unten aus oder schreib mir auf WhatsApp, Viber oder Instagram — was du brauchst und bis wann.',
+      s2h:'Angebot erhalten',s2p:'Preis und Frist im Voraus, keine versteckten Kosten. Du zahlst nichts, bis du annimmst.',
+      s3h:'Material senden',s3p:'Aufnahmen, Bilder oder Text — per Link, wie es für dich am einfachsten ist.',
+      s4h:'Erste Version',s4p:'Ich schicke dir den fertigen Entwurf zur Ansicht und wir machen Korrekturen nach Absprache.',
+      s5h:'Lieferung',s5p:'Finale Dateien in Formaten für alle Plattformen, bereit zur Veröffentlichung.',
+      revEmptyH:'Erste Bewertungen kommen bald.',
+      revEmptyP:'Noch keine veröffentlichten Bewertungen. Sobald die ersten Kunden ein Projekt abschließen und die Veröffentlichung erlauben, stehen ihre Worte und Bewertungen hier.',
+      revFirstB:'Haben wir zusammengearbeitet?',revFirstS:'Hinterlass eine Bewertung und ein paar Worte — du hilfst dem nächsten Kunden bei der Entscheidung.',
+      revFormH:'Bewertung hinterlassen',
+      revFormP:'Wähle eine Bewertung und schreib, wie die Zusammenarbeit lief. Du schickst die Bewertung direkt an mich, und ich veröffentliche sie mit deiner Erlaubnis.',
+      revLab1:'Deine Bewertung',revLab2:'Name / Firmenname',revLab3:'Leistung',revLab4:'Deine Bewertung',
+      optEdit:'Video-Editing',optClip:'Clips',optWeb:'Website',optThumb:'Thumbnail / Poster',optSocial:'Social-Media-Betreuung',optLogo:'Logo / Branding',
+      ordLab1:'Dein Name / Firmenname',ordLab2:'Was brauchst du?',ordLab3:'Wann brauchst du es?',ordLab4:'Ungefähres Budget',ordLab5:'Kurz — was machen wir?',
+      pickEdit:'Video-Editing',pickClip:'Clips',pickWeb:'Website',pickThumb:'Thumbnail / Poster',pickSocial:'Social Media',pickLogo:'Logo / Branding',pickPack:'Paket (mehrere Leistungen)',
+      rok1:'So schnell wie möglich',rok2:'In den nächsten 7 Tagen',rok3:'Im nächsten Monat',rok4:'Nicht eilig — erst ein Angebot',rok5:'Jeden Monat (laufende Zusammenarbeit)',
+      bud1:'Sag du mir den Preis',bud2:'Bis 50 KM',bud3:'50–150 KM',bud4:'150–300 KM',bud5:'Über 300 KM',
+      previewH:'DEINE NACHRICHT',copyMsg:'Nachricht kopieren',copyRev:'Bewertung kopieren',
+      sendWa:'Per WhatsApp senden',sendMail:'Per E-Mail senden',
+      hint:'WhatsApp / Viber <b>+387 70 448 037</b> · Instagram <b>@_a.goleta_</b>. Ich antworte am selben Tag mit Preis und Frist.',
+      q1:'Was kostet ein Edit / Clip / eine Website?',
+      a1:'Das hängt von Videolänge, Anzahl der Clips und Umfang der Website ab. Schick die Anfrage oben und du bekommst einen genauen Preis vor dem Start — ohne Verpflichtung. Bei laufender Zusammenarbeit ist ein Monatspaket pro Clip deutlich günstiger.',
+      q2:'Wie schicke ich dir Aufnahmen?',
+      a2:'Wie es für dich am einfachsten ist: per Link (Google Drive, WeTransfer), Viber/WhatsApp für kürzere Clips oder direkt ein Link zu deinem YouTube-Video/Stream, den ich clippe.',
+      q3:'Wie lange dauert die Erstellung?',
+      a3:'Clips und kürzere Edits meist 1–3 Tage, eine Website ein paar Tage, je nach Material. Die genaue Frist bekommst du im Angebot — und ich halte sie ein.',
+      q4:'Kann ich Änderungen verlangen?',
+      a4:'Ja. Ich schicke die erste Version immer zur Ansicht und wir machen Korrekturen wie im Angebot vereinbart, bis du zufrieden bist.',
+      q5:'Machst du nur Gaming-Videos?',
+      a5:'Nein — ich editiere Gaming, aber auch Promo-Videos für Firmen, Produkte, Immobilien, Vlogs und Podcast-Clips. Das Prinzip ist dasselbe: Hook, Tempo und Untertitel, die die Aufmerksamkeit halten.',
+      q6:'Kannst du mein ganzes Profil führen?',
+      a6:'Ja, über das CREATOR- oder GESCHÄFT-Paket: Posting-Plan, Clips/Poster, Texte und regelmäßiges Veröffentlichen auf YouTube, Instagram und TikTok.',
+      con1:'Anruf',con2:'WhatsApp',con3:'Viber',con4:'E-Mail',con5:'Instagram',
+      go1:'Jetzt anrufen →',go2:'Nachricht senden →',go3:'Nachricht senden →',go4:'E-Mail senden →',go5:'Profil öffnen →',
+      footerSpan:'Video-Editing · Clips · Websites · Thumbnails · Social Media',
+      sticky:'Angebot anfragen — Antwort am selben Tag',
+      phName:'z. B. Emir — Mobile Shop',
+      phRevText:'Wie zufrieden bist du mit Tempo, Qualität und Kommunikation?',
+      phOpis:'z. B. Ich habe 2 Stunden Stream, ich brauche 10 Clips für TikTok und Shorts…',
+      navAria:'Hauptnavigation',starGroup:'Bewertung von 1 bis 5 Sternen',
+      star1:'1 Stern',star2:'2 Sterne',star3:'3 Sterne',star4:'4 Sterne',star5:'5 Sterne',
+      serviceGroup:'Leistung auswählen'
+    },
+    sl:{
+      _title:'Almedin Goletić — Montaža videa, klipi in spletne strani',
+      _desc:'Almedin Goletić — montaža videa, klipi za Shorts/Reels/TikTok, izdelava spletnih strani, thumbnaili, plakati in vodenje družbenih omrežij.',
+      brandSub:'MONTAŽA VIDEA · KLIPI · SPLET',
+      navServices:'Storitve',navMontages:'Montaže',navPackages:'Paketi',navReviews:'Ocene',navProcess:'Kako delamo',navContact:'Kontakt',navCta:'Zahtevaj ponudbo',
+      badge:' Sprejemam nove projekte — ustvarjalci in mala podjetja',
+      heroH1:'Videi, ki ustavijo drsenje.<br><span class="grad-text">Spletne strani, ki prodajajo.</span>',
+      heroLead:'Sem <strong>Almedin Goletić</strong>. Ukvarjam se z <strong>montažo videa</strong>, <strong>izrezovanjem klipov</strong> za Shorts, Reels in TikTok ter <strong>izdelavo spletnih strani</strong> — od prve ideje do vsebine, pripravljene za objavo.',
+      ctaQuote:'Zahtevaj ponudbo',ctaServices:'Oglej si storitve',
+      chip1:'YouTube Shorts',chip2:'Instagram Reels',chip3:'TikTok',chip4:'Igralni videi',chip5:'Poslovne spletne strani',
+      proof1b:'6 storitev',proof2b:'5 korakov',proof3b:'Isti dan',
+      proof1s:'na enem mestu',proof2s:'od sporočila do objave',proof3s:'odgovor na tvoje povpraševanje',
+      sticker1:'Hook v prvih 2 sekundah',sticker2:'9:16 · Shorts / Reels',
+      cap:'TEGA NISI <b>PRIČAKOVAL…</b>',
+      clip1:'HOOK',clip2:'B-ROLL',clip3:'EFEKT',clip4:'CTA',clip5:'PODNAPISI — animirani, beseda za besedo',
+      phoneTag:'SHORTS',phoneHook:'Počakaj<br><b>konec…</b>',phoneMeta:'▶ klip iz dolgega videa · 0:38',
+      floatB:'Spletna stran za tvoje podjetje',floatS:'mobilna različica + gumba za klic in sporočilo',
+      mq1:'MONTAŽA VIDEA <b>✦</b>',mq2:'KLIPI <b>✦</b>',mq3:'SPLETNE STRANI <b>✦</b>',mq4:'THUMBNAILI <b>✦</b>',mq5:'PLAKATI <b>✦</b>',mq6:'PODNAPISI <b>✦</b>',mq7:'LOGOTIP <b>✦</b>',mq8:'DRUŽBENA OMREŽJA <b>✦</b>',
+      kServices:'Storitve',kWho:'S kom delam',kWork:'Moje delo',kMontages:'Primeri montaže',kPackages:'Paketi',kProcess:'Kako delamo',kReviews:'Ocene',kQuote:'Zahtevaj ponudbo',kFaq:'Pogosta vprašanja',kContact:'Kontakt',
+      hServices:'Vse, kar potrebuješ, da te ljudje <span class="grad-text">vidijo in si te zapomnijo</span>',
+      hWho:'Tri vrste strank, <span class="grad-text">en cilj: rast</span>',
+      hWork:'Sistem, ki deluje — <span class="grad-text">vsak dan</span>',
+      hMontages:'Kratke filmske montaže — <span class="grad-text">10 sekund</span>',
+      hPackages:'Izberi paket, <span class="grad-text">ceno se dogovoriva</span>',
+      hProcess:'Od sporočila do objave <span class="grad-text">v 5 korakih</span>',
+      hReviews:'Kaj stranke pravijo <span class="grad-text">o sodelovanju</span>',
+      hQuote:'Sestavi sporočilo <span class="grad-text">v 30 sekundah</span>',
+      hFaq:'Preden vprašaš',
+      hContact:'Javi se, kakor ti je <span class="grad-text">najlažje</span>',
+      subServices:'Tri glavne storitve in še tri, ki sem jih dodal, ker se najbolje prodajajo skupaj z montažo — stranka, ki naroči video, skoraj vedno potrebuje tudi thumbnail, plakat ali nekoga, ki vodi profil.',
+      subMontages:'Ni treba, da so igre. Tako izgleda filmska montaža: tempo, barve in vzdušje v samo desetih sekundah. Pritisni play.',
+      subPackages:'Primeri paketov — vsak prilagodim tvojim potrebam in proračunu. Pošlji povpraševanje in dobiš točno ponudbo, preden karkoli plačaš.',
+      subReviews:'Tukaj objavljam ocene strank — z imenom, storitvijo in oceno, z njihovim dovoljenjem.',
+      subQuote:'Izberi storitev in napiši nekaj besed — sporočilo se sestavi samo. Pošlji ga neposredno na <strong>WhatsApp</strong> ali <strong>e-pošto</strong>, ali ga kopiraj za Viber in Instagram <strong>@_a.goleta_</strong>.',
+      subContact:'Klic, sporočilo ali e-pošta — odgovorim isti dan. Za povpraševanje o ceni je najhitreje prek WhatsAppa ali Viberja.',
+      svc1h:'Montaža videa',svc1for:'YouTube · igre · promo · poslovni videi',
+      svc1p:'Od surovega posnetka do videa, ki se gleda do konca — tempo, učinki in zvok, ki držijo pozornost.',
+      svc1a:'Filmski uvod (intro) in močan začetek brez dolgočasnih delov',
+      svc1b:'Animirani podnapisi, približevanja, učinki in prehodi',
+      svc1c:'Zvok, glasba v napetih trenutkih in popravek barv',
+      svc1d:'Naslov, opis in priprava za objavo',
+      svc2h:'Izrezovanje klipov',svc2for:'Shorts · Reels · TikTok iz dolgih videov in streamov',
+      svc2p:'Iz enega dolgega videa izvlečem najboljše trenutke in jih spremenim v kratke klipe, ki se delijo.',
+      svc2a:'Izbira trenutkov s hookom v prvih 2 sekundah',
+      svc2b:'Navpičen format 9:16, veliki podnapisi in približanje na obraz/dogajanje',
+      svc2c:'Napis na zaslonu + opis in hashtagi za objavo',
+      svc2d:'Več klipov naenkrat — vsebina za ves teden',
+      svc3h:'Izdelava spletnih strani',svc3for:'Mala podjetja · trgovine · portfolio · pristajalne strani',
+      svc3p:'Hitra, lepa spletna stran, kjer kupec v 10 sekundah vidi, kaj ponujaš in kako te kontaktira.',
+      svc3a:'Oblikovanje po meri — ne pripravljena predloga, ki jo imajo vsi',
+      svc3b:'Izdelki/storitve, galerija, cene in kontaktni del',
+      svc3c:'Gumbi za klic, Viber/WhatsApp in Instagram',
+      svc3d:'Odlično deluje na telefonu — kjer so tvoje stranke',
+      added:'Dodano ob montaži',
+      svc4h:'Thumbnaili in plakati',svc4for:'YouTube thumbnail · Instagram plakat in story',
+      svc4p:'Thumbnail odloča, ali bo kdo kliknil. Plakat odloča, ali si te bodo v feedu zapomnili.',
+      svc4a:'Močan kontrast, velik napis, čustva na obrazu/zaslonu',
+      svc4b:'Plakat za najavo videa, akcije ali novega izdelka',
+      svc4c:'Enak slog za ves kanal/profil — prepoznavnost',
+      svc5h:'Vodenje družbenih omrežij',svc5for:'Načrt objav · opisi · redno objavljanje',
+      svc5p:'Največja težava ni vsebina, ampak rednost. Jaz naredim načrt in objavljam — ti vodiš svoj posel.',
+      svc5a:'Tedenski načrt: kaj, kdaj in kje se objavi',
+      svc5b:'Opisi, ki vabijo h komentiranju in deljenju',
+      svc5c:'Isti video, prilagojen za YouTube, Instagram in TikTok',
+      svc6h:'Logotip in vizualna podoba',svc6for:'Logotip · barve · profilna slika in banner',
+      svc6p:'Da tvoj kanal ali podjetje izgleda kot blagovna znamka, ne kot hobi — povsod enaka prepoznavna podoba.',
+      svc6a:'Logotip + barve in pisava, ki ustrezajo tvojemu slogu',
+      svc6b:'Profilna slika, banner in predloge za plakate',
+      svc6c:'Intro/outro za videe v enakem slogu',
+      note1:'<b>Zakaj prav te dodatne storitve?</b> Ker se prodajajo skupaj: kdor naroči montažo, potrebuje thumbnail; kdor naroči spletno stran, potrebuje logotip in plakate za Instagram; kdor nima časa, plača mesečno vodenje profila. Tako ena stranka postane reden prihodek, ne enkratno delo.',
+      note2:'<b>Želiš tako montažo za svoj izdelek, podjetje ali profil?</b> Pošlji mi posnetke — ali samo idejo — in naredim ti kratek filmski klip, pripravljen za Instagram, TikTok in Shorts. <a href="#kontakt" style="font-weight:800;color:var(--gold2)">Javi se tukaj →</a>',
+      aud1h:'Ustvarjalci in streamerji',aud1p:'Snemaš, a ti montaža vzame ves dan. Jaz režem, dodajam podnapise in delam klipe — ti samo posnameš naslednji video.',ex1:'IGRE · VLOG · PODCAST · KLIPI IZ STREAMOV',
+      aud2h:'Mala podjetja in obrtniki',aud2p:'Nimaš spletne strani niti Instagrama, ki prodaja? Dobiš spletno stran, plakate in kratke videe svojih storitev in del.',ex2:'SERVISI · DELAVNICE · SALONI · GRADBENIŠTVO',
+      aud3h:'Trgovine in prodajalci',aud3p:'Izdelek se prodaja z videom. Kratki promo klipi, plakati za akcije in spletna stran z gumbi za naročilo.',ex3:'MOBILE SHOP · OBLAČILA · AVTODELI',
+      proofH:'Kaj dobiš od mene',
+      check1:'Dogovor pred začetkom — veš, kaj dobiš in kdaj',
+      check2:'Prva različica v pregled + popravki po dogovoru',
+      check3:'Formati za vse platforme iz enega materiala',
+      check4:'Hitra komunikacija — odgovorim isti dan',
+      mont1h:'Mesto ponoči',mont1p:'Neon, dež in filmske barve',
+      mont2h:'Gore ob sončnem zahodu',mont2p:'Let nad dolino, zlata svetloba',
+      va1:'Filmska montaža — mesto ponoči, 10 sekund',va2:'Filmska montaža — gore ob sončnem zahodu, 10 sekund',
+      pack1h:'START',pack2h:'CREATOR',pack3h:'PODJETJE',
+      who1:'Za prvi video ali prvo spletno stran',who2:'Mesečno za ustvarjalce in streamerje',who3:'Spletna stran + vsebina za podjetje',
+      pop:'Najbolj priljubljen',
+      p1a:'1 zmontiran video <em>ali</em> 5 klipov',p1b:'Podnapisi + naslov in opis',p1c:'1 thumbnail ali plakat',p1d:'1 krog popravkov',
+      p2a:'12–20 klipov mesečno (Shorts/Reels/TikTok)',p2b:'Thumbnail za vsak video',p2c:'Načrt objav + opisi in hashtagi',p2d:'Prednostna dostava',
+      p3a:'Spletna stran z izdelki/storitvami',p3b:'Logotip + barve in slog profila',p3c:'Plakati in promo klipi za Instagram',p3d:'Gumbi za klic, Viber in sporočilo',
+      price1:'Cena na povpraševanje<span>enkratno, brez obveznosti</span>',
+      price2:'Cena na povpraševanje<span>mesečno, prekineš kadarkoli</span>',
+      price3:'Cena na povpraševanje<span>po projektu, plačilo po dogovoru</span>',
+      packBtn1:'Izberi START',packBtn2:'Izberi CREATOR',packBtn3:'Izberi PODJETJE',
+      s1h:'Pošlješ povpraševanje',s1p:'Izpolni obrazec spodaj ali mi piši na WhatsApp, Viber ali Instagram — kaj potrebuješ in do kdaj.',
+      s2h:'Dobiš ponudbo',s2p:'Cena in rok vnaprej, brez skritih stroškov. Nič ne plačaš, dokler ne sprejmeš.',
+      s3h:'Pošlješ material',s3p:'Posnetki, slike ali besedilo — s povezavo, kakor ti je najlažje.',
+      s4h:'Prva različica',s4p:'Pošljem ti gotov osnutek v pregled in naredimo popravke po dogovoru.',
+      s5h:'Dostava',s5p:'Končne datoteke v formatih za vse platforme, pripravljene za objavo.',
+      revEmptyH:'Prve ocene kmalu.',
+      revEmptyP:'Še ni objavljenih ocen. Takoj ko prve stranke zaključijo projekt in dovolijo objavo, bodo njihove besede in ocene tukaj.',
+      revFirstB:'Sva že sodelovala?',revFirstS:'Pusti oceno in nekaj besed — pomagal boš naslednji stranki pri odločitvi.',
+      revFormH:'Pusti oceno',
+      revFormP:'Izberi oceno in napiši, kako je potekalo sodelovanje. Oceno pošlješ neposredno meni, objavim pa jo s tvojim dovoljenjem.',
+      revLab1:'Tvoja ocena',revLab2:'Ime / naziv podjetja',revLab3:'Storitev',revLab4:'Tvoja ocena',
+      optEdit:'Montaža videa',optClip:'Izrezovanje klipov',optWeb:'Spletna stran',optThumb:'Thumbnail / plakat',optSocial:'Vodenje družbenih omrežij',optLogo:'Logotip / branding',
+      ordLab1:'Tvoje ime / naziv podjetja',ordLab2:'Kaj potrebuješ?',ordLab3:'Kdaj potrebuješ?',ordLab4:'Okvirni proračun',ordLab5:'Na kratko — kaj delamo?',
+      pickEdit:'Montaža videa',pickClip:'Izrezovanje klipov',pickWeb:'Spletna stran',pickThumb:'Thumbnail / plakat',pickSocial:'Družbena omrežja',pickLogo:'Logotip / branding',pickPack:'Paket (več storitev)',
+      rok1:'Čim prej',rok2:'V naslednjih 7 dneh',rok3:'V naslednjem mesecu',rok4:'Ni nujno — najprej ponudba',rok5:'Vsak mesec (stalno sodelovanje)',
+      bud1:'Povej mi ti ceno',bud2:'Do 50 KM',bud3:'50–150 KM',bud4:'150–300 KM',bud5:'Nad 300 KM',
+      previewH:'TVOJE SPOROČILO',copyMsg:'Kopiraj sporočilo',copyRev:'Kopiraj oceno',
+      sendWa:'Pošlji na WhatsApp',sendMail:'Pošlji na e-pošto',
+      hint:'WhatsApp / Viber <b>+387 70 448 037</b> · Instagram <b>@_a.goleta_</b>. Odgovorim isti dan s ceno in rokom.',
+      q1:'Koliko stane montaža / klip / spletna stran?',
+      a1:'Odvisno je od dolžine videa, števila klipov in obsega spletne strani. Pošlji povpraševanje zgoraj in dobiš točno ceno pred začetkom — brez obveznosti. Pri stalnem sodelovanju je mesečni paket na klip precej cenejši.',
+      q2:'Kako ti pošljem posnetke?',
+      a2:'Kakor ti je najlažje: s povezavo (Google Drive, WeTransfer), prek Viberja/WhatsAppa za krajše klipe ali neposredno povezavo do tvojega YouTube videa/streama, ki ga izrežem.',
+      q3:'Koliko traja izdelava?',
+      a3:'Klipi in krajše montaže običajno 1–3 dni, spletna stran nekaj dni, odvisno od materiala. Točen rok dobiš v ponudbi — in držim se ga.',
+      q4:'Ali lahko zahtevam spremembe?',
+      a4:'Da. Prvo različico vedno pošljem v pregled in naredimo popravke, kot je dogovorjeno v ponudbi, dokler nisi zadovoljen.',
+      q5:'Ali delaš samo igralske videe?',
+      a5:'Ne — montiram igre, pa tudi promo videe za podjetja, izdelke, nepremičnine, vloge in klipe iz podcastov. Načelo je enako: hook, tempo in podnapisi, ki držijo pozornost.',
+      q6:'Ali lahko vodiš ves moj profil?',
+      a6:'Da, prek paketa CREATOR ali PODJETJE: načrt objav, klipi/plakati, opisi in redno objavljanje na YouTube, Instagram in TikTok.',
+      con1:'Klic',con2:'WhatsApp',con3:'Viber',con4:'E-pošta',con5:'Instagram',
+      go1:'Pokliči →',go2:'Pošlji sporočilo →',go3:'Pošlji sporočilo →',go4:'Pošlji e-pošto →',go5:'Odpri profil →',
+      footerSpan:'Montaža videa · Klipi · Spletne strani · Thumbnaili · Družbena omrežja',
+      sticky:'Zahtevaj ponudbo — odgovorim isti dan',
+      phName:'npr. Emir — Mobile Shop',
+      phRevText:'Kako si zadovoljen s hitrostjo, kakovostjo in komunikacijo?',
+      phOpis:'npr. Imam 2 uri streama, potrebujem 10 klipov za TikTok in Shorts…',
+      navAria:'Glavna navigacija',starGroup:'Ocena od 1 do 5 zvezdic',
+      star1:'1 zvezdica',star2:'2 zvezdici',star3:'3 zvezdice',star4:'4 zvezdice',star5:'5 zvezdic',
+      serviceGroup:'Izbira storitve'
+    }
+  };
+  var dyn = {
+    bs:{greet:'Pozdrav Almedine!',iam:'Ja sam ',need:'Treba mi: ',details:'Detalji: ',deadline:'Rok: ',budget:'Budžet: ',ask:'Možeš li mi poslati cijenu i rok izrade? Hvala!',subject:'Upit: ',copied:'Kopirano ✓ — zalijepi u Viber ili Instagram',copyMsg:'Kopiraj poruku',copyRev:'Kopiraj recenziju',revTitle:'Recenzija za Almedina Goletića',rating:'Ocjena: ',service:'Usluga: ',nameFirm:'Ime / firma: ',publish:'Možeš objaviti ovu recenziju na svojoj stranici.',revSubject:'Recenzija: ',packNames:{'START paket':'START paket','CREATOR paket (mjesečno)':'CREATOR paket (mjesečno)','BIZNIS paket (stranica + sadržaj)':'BIZNIS paket (stranica + sadržaj)'}},
+    en:{greet:'Hi Almedin!',iam:'I am ',need:'I need: ',details:'Details: ',deadline:'Deadline: ',budget:'Budget: ',ask:'Could you send me the price and delivery time? Thanks!',subject:'Enquiry: ',copied:'Copied ✓ — paste it into Viber or Instagram',copyMsg:'Copy message',copyRev:'Copy review',revTitle:'Review for Almedin Goletić',rating:'Rating: ',service:'Service: ',nameFirm:'Name / business: ',publish:'You may publish this review on your website.',revSubject:'Review: ',packNames:{'START paket':'START package','CREATOR paket (mjesečno)':'CREATOR package (monthly)','BIZNIS paket (stranica + sadržaj)':'BUSINESS package (website + content)'}},
+    de:{greet:'Hallo Almedin!',iam:'Ich bin ',need:'Ich brauche: ',details:'Details: ',deadline:'Frist: ',budget:'Budget: ',ask:'Kannst du mir Preis und Lieferzeit schicken? Danke!',subject:'Anfrage: ',copied:'Kopiert ✓ — füge es in Viber oder Instagram ein',copyMsg:'Nachricht kopieren',copyRev:'Bewertung kopieren',revTitle:'Bewertung für Almedin Goletić',rating:'Bewertung: ',service:'Leistung: ',nameFirm:'Name / Firma: ',publish:'Du darfst diese Bewertung auf deiner Website veröffentlichen.',revSubject:'Bewertung: ',packNames:{'START paket':'START-Paket','CREATOR paket (mjesečno)':'CREATOR-Paket (monatlich)','BIZNIS paket (stranica + sadržaj)':'GESCHÄFT-Paket (Website + Content)'}},
+    sl:{greet:'Pozdravljen, Almedin!',iam:'Sem ',need:'Potrebujem: ',details:'Podrobnosti: ',deadline:'Rok: ',budget:'Proračun: ',ask:'Mi lahko pošlješ ceno in rok izdelave? Hvala!',subject:'Povpraševanje: ',copied:'Kopirano ✓ — prilepi v Viber ali Instagram',copyMsg:'Kopiraj sporočilo',copyRev:'Kopiraj oceno',revTitle:'Ocena za Almedina Goletića',rating:'Ocena: ',service:'Storitev: ',nameFirm:'Ime / podjetje: ',publish:'To oceno lahko objaviš na svoji spletni strani.',revSubject:'Ocena: ',packNames:{'START paket':'Paket START','CREATOR paket (mjesečno)':'Paket CREATOR (mesečno)','BIZNIS paket (stranica + sadržaj)':'Paket PODJETJE (spletna stran + vsebina)'}}
+  };
+  window.I18N = { lang:'bs', dyn:dyn };
+
+  function assign(sel, keys, preserve){
+    var els = document.querySelectorAll(sel);
+    keys.forEach(function(k, i){
+      if (!els[i]) return;
+      els[i].setAttribute('data-i18n', k);
+      if (preserve) els[i].setAttribute('data-preserve', preserve);
+    });
+  }
+  function assignAttr(sel, keys, attr){
+    var els = document.querySelectorAll(sel);
+    keys.forEach(function(k, i){
+      if (!els[i]) return;
+      els[i].setAttribute('data-i18n-' + attr, k);
+    });
+  }
+
+  assign('.brand small', ['brandSub']);
+  assign('.nav nav a', ['navServices','navMontages','navPackages','navReviews','navProcess','navContact','navCta']);
+  assign('.badge', ['badge'], 'first');
+  assign('.hero h1', ['heroH1']);
+  assign('.hero .lead', ['heroLead']);
+  assign('.cta-row .btn', ['ctaQuote','ctaServices'], 'last');
+  assign('.chip', ['chip1','chip2','chip3','chip4','chip5']);
+  assign('.hero-proof b', ['proof1b','proof2b','proof3b']);
+  assign('.hero-proof span', ['proof1s','proof2s','proof3s']);
+  assign('.sticker', ['sticker1','sticker2']);
+  assign('.screen .cap', ['cap']);
+  assign('.clip', ['clip1','clip2','clip3','clip4','clip5']);
+  assign('.phone .tag', ['phoneTag']);
+  assign('.phone .hook', ['phoneHook']);
+  assign('.phone .meta', ['phoneMeta']);
+  assign('.float-card b', ['floatB']);
+  assign('.float-card > span:last-child > span', ['floatS']);
+  assign('.marquee .inner > span', ['mq1','mq2','mq3','mq4','mq5','mq6','mq7','mq8','mq1','mq2','mq3','mq4','mq5','mq6','mq7','mq8']);
+  assign('section > .kicker', ['kServices','kWho','kWork','kMontages','kPackages','kProcess','kReviews','kQuote','kFaq','kContact']);
+  assign('section > h2', ['hServices','hWho','hWork','hMontages','hPackages','hProcess','hReviews','hQuote','hFaq','hContact']);
+  assign('section > .sub', ['subServices','subMontages','subPackages','subReviews','subQuote','subContact']);
+  assign('.svc h3', ['svc1h','svc2h','svc3h','svc4h','svc5h','svc6h']);
+  assign('.svc .for', ['svc1for','svc2for','svc3for','svc4for','svc5for','svc6for']);
+  assign('.svc > p', ['svc1p','svc2p','svc3p','svc4p','svc5p','svc6p']);
+  assign('.svc .added', ['added','added','added']);
+  assign('.svc li', ['svc1a','svc1b','svc1c','svc1d','svc2a','svc2b','svc2c','svc2d','svc3a','svc3b','svc3c','svc3d','svc4a','svc4b','svc4c','svc5a','svc5b','svc5c','svc6a','svc6b','svc6c'], 'first');
+  assign('.note', ['note1','note2']);
+  assign('.aud h3', ['aud1h','aud2h','aud3h']);
+  assign('.aud .card > p', ['aud1p','ex1','aud2p','ex2','aud3p','ex3']);
+  assign('.proof h3', ['proofH']);
+  assign('.checklist li', ['check1','check2','check3','check4'], 'first');
+  assign('.montage .meta h3', ['mont1h','mont2h']);
+  assign('.montage .meta p', ['mont1p','mont2p']);
+  assign('.pack h3', ['pack1h','pack2h','pack3h']);
+  assign('.pack .who', ['who1','who2','who3']);
+  assign('.pack .pop', ['pop']);
+  assign('.pack li', ['p1a','p1b','p1c','p1d','p2a','p2b','p2c','p2d','p3a','p3b','p3c','p3d'], 'first');
+  assign('.pack .price', ['price1','price2','price3']);
+  assign('.pack .btn', ['packBtn1','packBtn2','packBtn3']);
+  assign('.step h3', ['s1h','s2h','s3h','s4h','s5h']);
+  assign('.step p', ['s1p','s2p','s3p','s4p','s5p']);
+  assign('.review-empty h3', ['revEmptyH']);
+  assign('.review-empty > p', ['revEmptyP']);
+  assign('.review-empty .first b', ['revFirstB']);
+  assign('.review-empty .first span', ['revFirstS']);
+  assign('.review-form h3', ['revFormH']);
+  assign('.review-form > p', ['revFormP']);
+  assign('.review-form .field label', ['revLab1','revLab2','revLab3','revLab4']);
+  assign('#revUsluga option', ['optEdit','optClip','optWeb','optThumb','optSocial','optLogo']);
+  assign('#orderForm .field label', ['ordLab1','ordLab2','ordLab3','ordLab4','ordLab5']);
+  assign('#servicePick button', ['pickEdit','pickClip','pickWeb','pickThumb','pickSocial','pickLogo','pickPack']);
+  assign('#rok option', ['rok1','rok2','rok3','rok4','rok5']);
+  assign('#budzet option', ['bud1','bud2','bud3','bud4','bud5']);
+  assign('.preview h3', ['previewH']);
+  assign('#copyBtn', ['copyMsg']);
+  assign('#revCopyBtn', ['copyRev']);
+  assign('#revWaBtn,#waBtn', ['sendWa','sendWa']);
+  assign('#revMailBtn,#mailBtn', ['sendMail','sendMail']);
+  assign('.preview .hint', ['hint']);
+  assign('.faq summary', ['q1','q2','q3','q4','q5','q6']);
+  assign('.faq details p', ['a1','a2','a3','a4','a5','a6']);
+  assign('.contact b', ['con1','con2','con3','con4','con5']);
+  assign('.contact .go', ['go1','go2','go3','go4','go5']);
+  assign('.foot .who span', ['footerSpan']);
+  assign('.sticky-cta .btn', ['sticky']);
+  assignAttr('#revIme,#ime', ['phName','phName'], 'ph');
+  assignAttr('#revTekst', ['phRevText'], 'ph');
+  assignAttr('#opis', ['phOpis'], 'ph');
+  assignAttr('.nav nav', ['navAria'], 'aria');
+  assignAttr('#starPick', ['starGroup'], 'aria');
+  assignAttr('#starPick button', ['star1','star2','star3','star4','star5'], 'aria');
+  assignAttr('#servicePick', ['serviceGroup'], 'aria');
+  assignAttr('.montage video', ['va1','va2'], 'aria');
+
+  var meta = document.querySelector('meta[name="description"]');
+  var bsTitle = document.title;
+  var bsDesc = meta ? meta.getAttribute('content') : '';
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el._bs = el.innerHTML; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el._bsPh = el.getAttribute('placeholder'); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el._bsAria = el.getAttribute('aria-label'); });
+
+  function apply(lang){
+    window.I18N.lang = lang;
+    document.documentElement.lang = lang;
+    var dict = T[lang];
+    document.title = dict ? dict._title : bsTitle;
+    if (meta) meta.setAttribute('content', dict ? dict._desc : bsDesc);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (!dict || dict[key] == null) { el.innerHTML = el._bs; return; }
+      var mode = el.getAttribute('data-preserve');
+      if (mode === 'first') {
+        var first = el.firstElementChild;
+        el.innerHTML = (first ? first.outerHTML : '') + dict[key];
+      } else if (mode === 'last') {
+        var svg = el.querySelector('svg');
+        el.innerHTML = dict[key] + (svg ? ' ' + svg.outerHTML : '');
+      } else {
+        el.innerHTML = dict[key];
+      }
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-ph');
+      el.setAttribute('placeholder', (dict && dict[key] != null) ? dict[key] : el._bsPh);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-aria');
+      el.setAttribute('aria-label', (dict && dict[key] != null) ? dict[key] : el._bsAria);
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    document.dispatchEvent(new CustomEvent('langchange', {detail:{lang:lang}}));
+  }
+
+  document.querySelector('.lang').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-lang]');
+    if (!btn) return;
+    apply(btn.getAttribute('data-lang'));
+  });
+})();
+</script>
+<script>
+(function(){
   var service = "Video edit";
+  var packService = null;
   var pick = document.getElementById('servicePick');
   var ime = document.getElementById('ime');
   var rok = document.getElementById('rok');
@@ -927,21 +1508,23 @@
 
   function render(){
     var lines = [];
-    lines.push("Pozdrav Almedine! " + (ime.value.trim() ? "Ja sam " + ime.value.trim() + "." : ""));
+    var D = window.I18N.dyn[window.I18N.lang];
+    var serviceLabel = packService ? (D.packNames[packService] || packService) : service;
+    lines.push(D.greet + " " + (ime.value.trim() ? D.iam + ime.value.trim() + "." : ""));
     lines.push("");
-    lines.push("Treba mi: " + service);
-    if (opis.value.trim()) lines.push("Detalji: " + opis.value.trim());
-    lines.push("Rok: " + rok.value);
-    lines.push("Budžet: " + budzet.value);
+    lines.push(D.need + serviceLabel);
+    if (opis.value.trim()) lines.push(D.details + opis.value.trim());
+    lines.push(D.deadline + rok.value);
+    lines.push(D.budget + budzet.value);
     lines.push("");
-    lines.push("Možeš li mi poslati cijenu i rok izrade? Hvala!");
+    lines.push(D.ask);
     var text = lines.join("\n");
     preview.textContent = text;
     document.getElementById('waBtn').href =
       "https://wa.me/38770448037?text=" + encodeURIComponent(text);
     document.getElementById('mailBtn').href =
       "mailto:almedin_aki@icloud.com?subject=" +
-      encodeURIComponent("Upit: " + service) + "&body=" + encodeURIComponent(text);
+      encodeURIComponent(D.subject + serviceLabel) + "&body=" + encodeURIComponent(text);
   }
 
   pick.addEventListener('click', function(e){
@@ -950,6 +1533,7 @@
     pick.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
     btn.setAttribute('aria-pressed','true');
     service = btn.textContent.trim();
+    packService = null;
     render();
   });
 
@@ -960,9 +1544,9 @@
 
   document.querySelectorAll('[data-pack]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      service = btn.getAttribute('data-pack');
-      pick.querySelectorAll('button').forEach(function(b){
-        b.setAttribute('aria-pressed', b.textContent.trim() === 'Paket (više usluga)' ? 'true' : 'false');
+      packService = btn.getAttribute('data-pack');
+      pick.querySelectorAll('button').forEach(function(b, i){
+        b.setAttribute('aria-pressed', i === 6 ? 'true' : 'false');
       });
       render();
       document.getElementById('upit').scrollIntoView({behavior:'smooth'});
@@ -972,8 +1556,8 @@
   copyBtn.addEventListener('click', function(){
     var text = preview.textContent;
     function done(){
-      copyBtn.textContent = "Kopirano ✓ — zalijepi u Viber ili Instagram";
-      setTimeout(function(){ copyBtn.textContent = "Kopiraj poruku"; }, 3200);
+      copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copied;
+      setTimeout(function(){ copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copyMsg; }, 3200);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
@@ -985,6 +1569,15 @@
       try { document.execCommand('copy'); done(); } catch(e) {}
       document.body.removeChild(ta);
     }
+  });
+
+  document.addEventListener('langchange', function(){
+    if (!packService) {
+      var pressed = pick.querySelector('button[aria-pressed="true"]');
+      if (pressed) service = pressed.textContent.trim();
+    }
+    copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copyMsg;
+    render();
   });
 
   render();
@@ -1000,18 +1593,20 @@
 
   function reviewText(){
     var lines = [];
-    lines.push("Recenzija za Almedina Goletića");
-    lines.push("Ocjena: " + "★".repeat(stars) + "☆".repeat(5 - stars) + " (" + stars + "/5)");
-    lines.push("Usluga: " + usluga.value);
-    if (ime.value.trim()) lines.push("Ime / firma: " + ime.value.trim());
+    var D = window.I18N.dyn[window.I18N.lang];
+    lines.push(D.revTitle);
+    lines.push(D.rating + "★".repeat(stars) + "☆".repeat(5 - stars) + " (" + stars + "/5)");
+    lines.push(D.service + usluga.value);
+    if (ime.value.trim()) lines.push(D.nameFirm + ime.value.trim());
     if (tekst.value.trim()) lines.push("");
     if (tekst.value.trim()) lines.push("„" + tekst.value.trim() + "“");
     lines.push("");
-    lines.push("Možeš objaviti ovu recenziju na svojoj stranici.");
+    lines.push(D.publish);
     return lines.join("\n");
   }
 
   function renderReview(){
+    var D = window.I18N.dyn[window.I18N.lang];
     pick.querySelectorAll('button').forEach(function(b){
       var n = Number(b.getAttribute('data-stars'));
       b.classList.toggle('on', n <= stars);
@@ -1022,7 +1617,7 @@
       "https://wa.me/38770448037?text=" + encodeURIComponent(text);
     document.getElementById('revMailBtn').href =
       "mailto:almedin_aki@icloud.com?subject=" +
-      encodeURIComponent("Recenzija: " + usluga.value + " (" + stars + "/5)") +
+      encodeURIComponent(D.revSubject + usluga.value + " (" + stars + "/5)") +
       "&body=" + encodeURIComponent(text);
   }
 
@@ -1041,8 +1636,8 @@
   copyBtn.addEventListener('click', function(){
     var text = reviewText();
     function done(){
-      copyBtn.textContent = "Kopirano ✓ — zalijepi u Viber ili Instagram";
-      setTimeout(function(){ copyBtn.textContent = "Kopiraj recenziju"; }, 3200);
+      copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copied;
+      setTimeout(function(){ copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copyRev; }, 3200);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
@@ -1054,6 +1649,11 @@
       try { document.execCommand('copy'); done(); } catch(e) {}
       document.body.removeChild(ta);
     }
+  });
+
+  document.addEventListener('langchange', function(){
+    copyBtn.textContent = window.I18N.dyn[window.I18N.lang].copyRev;
+    renderReview();
   });
 
   renderReview();
